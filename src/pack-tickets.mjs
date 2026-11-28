@@ -28,7 +28,7 @@ const tickets = manifest.map(([date, title, detail, files]) => ({
   })),
 }));
 const password = readFileSync(passwordFile, 'utf8').trim();
-if (password.length < 24) throw new Error('Use a randomly generated password of at least 24 characters.');
+if (!password) throw new Error('A wallet password is required.');
 const salt = randomBytes(16);
 const iv = randomBytes(12);
 const key = pbkdf2Sync(password, salt, 600000, 32, 'sha256');
